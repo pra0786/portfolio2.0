@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prashant | Web Developer</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #fdf5ed;
+            --accent-color: #5d3d21;
+            --secondary-accent: #b58d67;
+            --text-color: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fdf5ed 0%, #ffe8d1 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- Navigation --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 10%;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            padding-bottom: 5px;
+        }
+
+        /* Hover underline effect */
+        .nav-links a:not(.contact-us)::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:not(.contact-us):hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .contact-us {
+            background-color: var(--accent-color);
+            color: #fff !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+
+        .contact-us:hover {
+            background-color: var(--secondary-accent);
+            transform: translateY(-2px);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            padding: 0 10%;
+            gap: 5%;
+        }
+
+        .hero-left {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* The organic thin border behind photo */
+        .image-outer-border {
+            position: relative;
+            width: 420px;
+            height: 450px;
+            border: 1px solid #000;
+            border-radius: 48% 52% 61% 39% / 41% 39% 61% 59%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+
+        }
+
+        .image-inner-bg {
+            width: 100%;
+            height: 100%;
+            background-color: #e9ddd0;
+            border-radius: 48% 52% 61% 39% / 41% 39% 61% 59%;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .image-inner-bg img {
+            width: 110%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .hero-right {
+            flex: 1.2;
+        }
+
+        .hero-right h2 {
+            font-size: 3rem;
+            line-height: 1.2;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-right h2 span {
+            color: var(--accent-color);
+            text-shadow: 0 0 15px rgba(93, 61, 33, 0.2);
+        }
+
+        .hero-right .dev-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .cursor {
+            width: 3px;
+            height: 35px;
+            background-color: var(--accent-color);
+            margin-left: 5px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .hero-right p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+            max-width: 550px;
+        }
+
+        /* Social Icons Row */
+        .social-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .social-circle {
+            width: 45px;
+            height: 45px;
+            border: 1px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            text-decoration: none;
+            transition: 0.3s;
+            background: transparent;
+            font-size: 1.2rem;
+        }
+
+        /* First icon highlighted like in the image */
+        .social-circle:first-child {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            box-shadow: 5px 5px 15px rgba(93, 61, 33, 0.3);
+        }
+
+        .social-circle:hover {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: scale(1.1) translateY(-3px);
+        }
+
+        /* Download Button */
+        .download-cv {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 0.8rem 2.5rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-cv:hover {
+            background-color: #3d2815;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 100px;
+            }
+
+            .image-outer-border {
+                width: 300px;
+                height: 320px;
+            }
+
+            .hero-right h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-right .dev-text {
+                font-size: 1.8rem;
+                justify-content: center;
+            }
+
+            .social-row {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">Prashant</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#blogs">Blogs</a></li>
+            <li><a href="http://127.0.0.1:5501/contactus.html" class="contact-us">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-left">
+            <div class="image-outer-border">
+                <div class="image-inner-bg">
+                    <!-- Your Photo -->
+                    <img src="pp.jpg" alt="Prashant Profile">
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <h2>Hey I'm <span>Prashant</span></h2>
+            <div class="dev-text">I'm a &nbsp;<span id="type-text"></span>
+                <div class="cursor"></div>
+            </div>
+
+            <p>
+                Web Developer with expertise in HTML, CSS, JavaScript, Bootstrap, .NET, and MySQL,
+                focused on creating responsive, efficient, and user-friendly web solutions.
+            </p>
+
+            <div class="social-row">
+                <!-- GitHub, LinkedIn, Instagram only -->
+                <a href="#" class="social-circle" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="#" class="social-circle" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-circle" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+
+            <a href="cv.pdf" class="download-cv">Download CV</a>
+        </div>
+    </section>
+
+    <script>
+        // Smooth Typing Effect
+        const textElement = document.getElementById('type-text');
+        const textToType = "Developer";
+        let index = 0;
+
+        function type() {
+            if (index < textToType.length) {
+                textElement.innerHTML += textToType.charAt(index);
+                index++;
+                setTimeout(type, 200);
+            } else {
+                setTimeout(() => {
+                    textElement.innerHTML = "";
+                    index = 0;
+                    type();
+                }, 3000);
+            }
+        }
+
+        window.onload = type;
+    </script>
+</body>
+
+</html>
